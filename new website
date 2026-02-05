@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Store - Cups, Bags, Stanley & More</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Online Store</h1>
+        <nav>
+            <a href="#products">Products</a>
+            <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="products">
+            <h2>Our Products</h2>
+            <div class="product-grid">
+                <div class="product" data-id="1" data-name="Stanley Tumbler" data-price="25">
+                    <img src="https://via.placeholder.com/200x200?text=Stanley+Tumbler" alt="Stanley Tumbler">
+                    <h3>Stanley Tumbler</h3>
+                    <p>$25.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="product" data-id="2" data-name="Reusable Cup" data-price="15">
+                    <img src="https://via.placeholder.com/200x200?text=Reusable+Cup" alt="Reusable Cup">
+                    <h3>Reusable Cup</h3>
+                    <p>$15.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <div class="product" data-id="3" data-name="Canvas Bag" data-price="20">
+                    <img src="https://via.placeholder.com/200x200?text=Canvas+Bag" alt="Canvas Bag">
+                    <h3>Canvas Bag</h3>
+                    <p>$20.00</p>
+                    <button class="add-to-cart">Add to Cart</button>
+                </div>
+                <!-- Add more products as needed -->
+            </div>
+        </section>
+        
+        <section id="cart" class="hidden">
+            <h2>Your Cart</h2>
+            <ul id="cart-items"></ul>
+            <p>Total: $<span id="cart-total">0</span></p>
+            <button id="checkout">Checkout</button>
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2023 Online Store. All rights reserved.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+CSS Styling (styles.css)
+css
+
+Copy code
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 1rem;
+    text-decoration: none;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.product {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.product img {
+    max-width: 100%;
+    height: auto;
+}
+
+.add-to-cart {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+#cart {
+    padding: 1rem;
+    background: white;
+    margin: 1rem;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: #333;
+    color: white;
+}
+JavaScript Functionality (script.js)
+javascript
+
+Copy code
+document.addEventListener('DOMContentLoaded', () => {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartCount = document.getElementById('cart-count');
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const cartSection = document.getElementById('cart');
+
+    function updateCart() {
+        cartCount.textContent = cart.length;
+        cartItems.innerHTML = '';
+        let total = 0;
+        cart.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = `${item.name} - $${item.price}`;
+            cartItems.appendChild(li);
+            total += item.price;
+        });
+        cartTotal.textContent = total;
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            const product = button.parentElement;
+            const item = {
+                id: product.dataset.id,
+                name: product.dataset.name,
+                price: parseFloat(product.dataset.price)
+            };
+            cart.push(item);
+            updateCart();
+        });
+    });
+
+    document.querySelector('a[href="#cart"]').addEventListener('click', (e) => {
+        e.preventDefault();
+        cartSection.classList.toggle('hidden');
+    });
+
+    document.getElementById('checkout').addEventListener('click', () => {
+        alert('Checkout functionality not implemented. Integrate with a payment gateway like Stripe.');
+    });
+
+    updateCart();
+});
